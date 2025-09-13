@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> so to testando nada do site é real</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>teste</h1>
+        <h2>TESTE2</h2>
+        <h3>teste3</h3>
+        <nav>
+            <ul>
+                <li><a href="index.html">By Plf</a></li>
+                <li><a href="#">i love Eloa</a></li>
+                <li><a href="#">Discord</a></li> <link rel="stylesheet" href="time.html">
+                <li><a href="#">Imagem de pato</a></li><img src="https://cdn.pixabay.com/photo/2020/06/23/20/05/duck-5333682_1280.jpg" alt="Pato">
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="vitrine">
+            <h2>Produtos</h2>
+            
+            <div class="lista-produtos">
+                
+                <div class="produto-card">
+                    <h3>Rise gratis!</h3>
+                    <p class="preco">R$ 0,00</p>
+                    <a href="produto2.html" class="botao-comprar">Download</a>
+                </div>
+
+                <div class="produto-card">
+                    <img src="imagens/produto2.jpg" alt="Descrição do Produto 2">
+                    <h3>Skuur updatado 2025 dando bypass DE GRACA! COM CERTEZA Nâo E FAKE! VIU N1CKY!</h3>
+                    <p class="preco">R$ 0,00</p>
+                    <a href="#" class="botao-comprar">Download</a>
+                    </div><produto class="html"></produto>
+               </div>
+
+
+
+               <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Site com senha</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* Overlay de senha */
+    #lockOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .lockBox {
+      background: #fff;
+      padding: 28px;
+      border-radius: 10px;
+      width: 340px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .lockBox h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .lockBox p { margin: 0 0 10px; color: #444; font-size: 0.95rem; }
+
+    .lockInput {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      box-sizing: border-box;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .lockBtn {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      background: #2d89ef;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .lockError {
+      margin-top: 10px;
+      color: #b00020;
+      font-size: 0.95rem;
+      min-height: 1.1rem;
+    }
+
+    /* Conteúdo do site (exemplo) */
+    .siteContent {
+      padding: 30px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Overlay de bloqueio -->
+  <div id="lockOverlay" aria-hidden="false">
+    <div class="lockBox" role="dialog" aria-labelledby="lockTitle">
+      <h2 id="lockTitle">Acesso restrito</h2>
+      <p>Digite a senha para continuar</p>
+
+      <input id="passwordInput" class="lockInput" type="password" placeholder="Senha" aria-label="Senha">
+      <div class="hint">Dica: Vulgo do criador do site</div>
+
+      <button id="unlockBtn" class="lockBtn">Entrar</button>
+
+      <div id="lockError" class="lockError" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Conteúdo real do site (oculto atrás do overlay enquanto não desbloqueado) -->
+  <div class="siteContent">
+    <h1>Bem-vindo à minha loja</h1>
+    <p>Conteúdo protegido até inserir a senha correta.</p>
+
+    <!-- Exemplo: relógio (opcional) -->
+    <div id="relogio" style="font-weight:700;margin-top:20px;"></div>
+  </div>
+
+  <script>
+    (function(){
+      const PASSWORD = "Plf"; // senha exata, case-sensitive
+      const overlay = document.getElementById("lockOverlay");
+      const input = document.getElementById("passwordInput");
+      const btn = document.getElementById("unlockBtn");
+      const err = document.getElementById("lockError");
+
+      // Se já autenticado na sessão, remove overlay
+      if (sessionStorage.getItem("siteUnlocked") === "true") {
+        overlay.style.display = "none";
+        overlay.setAttribute("aria-hidden","true");
+      }
+
+      function unlock() {
+        const val = (input.value || "").trim();
+        if (val === PASSWORD) {
+          sessionStorage.setItem("siteUnlocked", "true");
+          overlay.style.display = "none";
+          overlay.setAttribute("aria-hidden","true");
+          err.textContent = "";
+        } else {
+          err.textContent = "Senha incorreta. Tente novamente.";
+          input.focus();
+          input.select();
+        }
+      }
+
+      btn.addEventListener("click", unlock);
+      input.addEventListener("keydown", function(e){
+        if (e.key === "Enter") unlock();
+      });
+
+      // foco no input ao abrir
+      input.focus();
+
+      // relógio opcional
+      function atualizarRelogio(){
+        const agora = new Date();
+        const h = String(agora.getHours()).padStart(2,"0");
+        const m = String(agora.getMinutes()).padStart(2,"0");
+        const s = String(agora.getSeconds()).padStart(2,"0");
+        document.getElementById("relogio").textContent = `${h}:${m}:${s}`;
+      }
+      setInterval(atualizarRelogio, 1000);
+      atualizarRelogio();
+    })();
+  </script>
+</body>
+</html>
+
+               
+
+                <div class="produto-card">
+            <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Minha Loja</title>
+  <style>
+    /* ======= CSS DO RELÓGIO ======= */
+    #relogio {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #0f0; /* só o relógio fica verde */
+    }
+
+    #status {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: #fff; /* cor padrão do texto aqui */
+    }
+
+    .certo {
+      background: #0f0;
+      color: #000;
+    }
+
+    .errado {
+      background: #f00;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- AQUI VAI SEU CONTEÚDO DO SITE -->
+  <h2>Horario de brasilia</h2>
+
+  <!-- Relógio -->
+  <div id="relogio"></div>
+  <div id="status">Verificando...</div>
+
+  <script>
+    function atualizarRelogio() {
+      let agora = new Date();
+      let horas = String(agora.getHours()).padStart(2, '0');
+      let minutos = String(agora.getMinutes()).padStart(2, '0');
+      let segundos = String(agora.getSeconds()).padStart(2, '0');
+      document.getElementById("relogio").textContent =
+        `${horas}:${minutos}:${segundos}`;
+    }
+
+    async function checarHora() {
+      try {
+        let resposta = await fetch("https://worldtimeapi.org/api/ip");
+        let dados = await resposta.json();
+        let horaServidor = new Date(dados.datetime);
+        let horaPC = new Date();
+
+        let diferenca = Math.abs((horaPC - horaServidor) / 1000);
+
+        let status = document.getElementById("status");
+        if (diferenca < 5) {
+          status.textContent = "✅ O horário do seu PC está CERTO!";
+          status.className = "certo";
+        } else {
+          status.textContent = "❌ O horário do seu PC está ERRADO!";
+          status.className = "errado";
+        }
+      } catch (e) {
+        document.getElementById("status").textContent =
+          "⚠️ Não consegui verificar (sem internet ou servidor fora do ar)";
+      }
+    }
+
+    setInterval(atualizarRelogio, 1000);
+    atualizarRelogio();
+    checarHora();
+  </script>
+</body>
+</html>
+
+                    </div><produto class="html"></produto>
+               </div>
+
+               
+                <div class="produto-card">
+                   <time datetime="12/09 23:02"></time>
+                    </div><produto class="html"></produto>
+               </div>
+
+                </div>
+        </section>
+        <section class="vitrine">
+        
+    
+                </div> 
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Plf Store. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
